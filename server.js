@@ -143,7 +143,7 @@ app.put('/api/admin/content', requireSession, async (req, res) => {
 });
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 20 * 1024 * 1024 }, fileFilter: (_req, file, cb) => cb(null, /^image\/(jpeg|png|webp)$/.test(file.mimetype) || file.mimetype === 'application/pdf') });
 app.post('/api/admin/media', requireSession, upload.single('image'), async (req, res) => {
-  if (!req.file) return res.status(400).json({ error: 'Upload a JPG, PNG or WebP image (up to 8 MB).' });
+  if (!req.file) return res.status(400).json({ error: 'Upload a JPG, PNG, WebP or PDF file (up to 20 MB).' });
   const cloudConfigured = process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_API_SECRET;
   if (!cloudConfigured) return res.status(503).json({ error: 'Cloudinary is not configured yet.' });
   cloudinary.config({ cloud_name: process.env.CLOUDINARY_CLOUD_NAME, api_key: process.env.CLOUDINARY_API_KEY, api_secret: process.env.CLOUDINARY_API_SECRET, secure: true });
